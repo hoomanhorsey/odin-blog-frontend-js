@@ -10,19 +10,24 @@ async function fetchPosts() {
 
     const posts = await response.json();
 
-    resultDiv.innerHTML =
-      "<ul>" +
-      posts
-        .map(
-          (
-            post,
-          ) => `<li><strong>${post.title}</strong>: ${post.content} ||  ${post.dateCreated} || ID: ${post.id}
-          </li>`,
-        )
-        .join("") +
-      "</ul>";
-
-    console.table(posts);
+    resultDiv.innerHTML = posts
+      .map(
+        (
+          post,
+        ) => `<article class="postPreview" ><strong><a href="/post.html?id=${post.id}">
+          
+        <h2>
+          ${post.title}</strong></a> 
+         </h2>
+         <p>
+         ${post.datePublished}
+         </p>
+         <p> 
+          ${post.content}  
+          <p>  
+          </article>`,
+      )
+      .join("");
   } catch (error) {
     resultDiv.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
   }
