@@ -12,20 +12,18 @@ async function fetchPosts() {
 
     resultDiv.innerHTML = posts
       .map(
-        (
-          post,
-        ) => `<article class="postPreview" ><strong><a href="/post.html?id=${post.id}">
-          
-        <h2>
-          ${post.title}</strong></a> 
-         </h2>
-         <p>
-         ${post.datePublished}
-         </p>
-         <p> 
-          ${post.content}  
-          <p>  
-          </article>`,
+        (post) => `<article class="postPreview">
+<strong><a href="/post.html?id=${post.id}">
+<h2>${post.title}</h2>
+</a></strong>
+<p>${post.datePublished}</p>
+<p>${post.content}</p>
+<p><strong>Tags:</strong> ${
+          post.tags && post.tags.length > 0
+            ? post.tags.map((pt) => pt.tag.name).join(", ")
+            : "No tags"
+        }</p>
+</article>`,
       )
       .join("");
   } catch (error) {
