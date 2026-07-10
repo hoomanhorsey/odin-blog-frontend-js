@@ -11,3 +11,8 @@
 
   background-color: lightblue;
 }
+
+.comment {
+  padding: 1rem;
+  font-style: italic;
+}

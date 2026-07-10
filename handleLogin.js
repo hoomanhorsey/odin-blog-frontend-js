@@ -1,5 +1,3 @@
-console.log("handleLogin.js loaded");
-
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("loginFormId");
   const errorDiv = document.getElementById("errorMessage");
@@ -37,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       // Handle successful login (e.g., store token, redirect)
       console.log("Login successful:", data);
       localStorage.setItem("token", data.token); // Example: store auth token
+      localStorage.setItem("user", JSON.stringify(data.user));
       window.location.href = "/";
     } catch (error) {
       // Handle errors

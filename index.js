@@ -1,4 +1,5 @@
 const resultDiv = document.getElementById("allBlogPosts");
+const createPostBtn = document.getElementById("createPostBtn");
 
 async function fetchPosts() {
   try {
@@ -8,7 +9,15 @@ async function fetchPosts() {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
+    const user = JSON.parse(localStorage.getItem("user"));
+
     const posts = await response.json();
+
+    const userIsAdmin = user.role === "OWNER" || user.role === "ADMIN";
+
+    createPostBtn.innerHTML = userIsAdmin
+      ? `<a href="/newpost.html"> Create New Post</a>`
+      : "";
 
     resultDiv.innerHTML = posts
       .map(

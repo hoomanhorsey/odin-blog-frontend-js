@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="newpost.js"></script>
+
+    <title>New Post</title>
+  </head>
+  <body>
+    <div><a href="/">Back to Home</a></div>
+
+    <form id="newPostForm" action="/">
+      <h2>Create a new Post</h2>
+      <div>
+        <label for="title">Post title</label>
+        <input name="title" id="title" type="text" />
+      </div>
+      <div>
+        <label for="content">Post</label>
+        <textarea name="content" id="content" rows="20" cols="70"></textarea>
+      </div>
+      <div>
+        <label for="tags">Tags</label>
+        <input
+          name="tags"
+          id="tags"
+          type="text"
+          size="50"
+          placeholder="enter tags separated by commas"
+        />
+      </div>
+      <button id="postSubmitBtn">Submit</button>
+    </form>
+  </body>
+</html>
