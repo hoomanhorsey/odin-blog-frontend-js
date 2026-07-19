@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signup</title>
+    <script type="module" src="/handleSignup.js"></script>
+  </head>
+  <body>
+    <div><a href="/">Back to Home</a></div>
+    <div>Please signup</div>
+    <div>
+      <form id="signupFormId" 
+      
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="username">  
+        <label for="email">Email address </label>
+        <input id="email" name="email" type="email" placeholder="email" />
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="password"
+        />
+
+        <input type="submit" value="Submit" />
+      </form>
+    </div>
+    <div id="errorMessage" style="color: red; margin-top: 10px; display: none;"></div>
+
+  </body>
+</html>

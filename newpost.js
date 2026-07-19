@@ -1,3 +1,5 @@
+import { API_BASE } from "./config.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const postSubmitBtn = document.getElementById("postSubmitBtn");
 
@@ -26,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
       console.log(title, content, tags);
-      const response = await fetch(`http://localhost:3000/posts`, {
+      const response = await fetch(`${API_BASE}/posts`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

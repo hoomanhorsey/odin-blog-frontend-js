@@ -1,3 +1,5 @@
+import { API_BASE } from "./config.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("loginFormId");
   const errorDiv = document.getElementById("errorMessage");
@@ -7,11 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
     errorDiv.style.display = "none"; // Clear previous errors
 
     // Get input values
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const formData = new FormData(form);
+    const email = formData.get("email");
+    const password = formData.get("password");
     try {
       // Send POST request to the login endpoint
-      const response = await fetch("http://localhost:3000/auth/login", {
+      const response = await fetch(`${API_BASE}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

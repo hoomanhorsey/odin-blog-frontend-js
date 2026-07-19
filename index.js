@@ -38,12 +38,14 @@ function logout() {
   localStorage.removeItem("user");
   location.reload();
 }
+
 document.addEventListener("DOMContentLoaded", () => {
   const resultDiv = document.getElementById("allBlogPosts");
   const createPostLink = document.getElementById("createPostLink");
   const adminPageLink = document.getElementById("adminPageLink");
   const loginStatus = document.getElementById("loginStatus");
   const logoutBtn = document.getElementById("logoutBtn");
+  const signupBtn = document.getElementById("signupBtn");
 
   logoutBtn.addEventListener("click", logout);
 
@@ -60,9 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (isLoggedIn) {
         loginStatus.innerHTML = `${user.username} is logged in`;
+        adminPageLink.innerHTML = `<a href="/admin.html">Admin page</a>`;
         logoutBtn.hidden = false;
       } else {
         loginStatus.innerHTML = `<a href="/login.html">Login</a>`;
+        signupBtn.innerHTML = `<a href="/signup.html">Signup</a>`;
         logoutBtn.hidden = true;
       }
 
